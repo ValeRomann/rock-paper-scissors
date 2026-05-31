@@ -13,25 +13,39 @@ function playRound(humanChoice, computerChoice) {
     let h = humanChoice.toLowerCase();
     let c = computerChoice.toLowerCase();
     let result;
+    let winner;
 
     if (h === c) result = 'It\'s a draw!';
 
-    if (h === 'rock' && c === 'paper'|| h === 'scissors' && c === 'rock' || h === 'paper' && c === 'scissors'){
+    if (h === 'rock' && c === 'paper'|| h === 'scissors' && c === 'rock' || h === 'paper' && c === 'scissors') {
         result = `You lose! ${c} beats ${h}`;
-        computerScore++;
+        winner = 1;
+
     }
 
-    if (h === 'rock' && c === 'scissors' || h === 'paper' && c === 'rock' || h === 'scissors' && c === 'paper'){
+    if (h === 'rock' && c === 'scissors' || h === 'paper' && c === 'rock' || h === 'scissors' && c === 'paper') {
         result = `You win! ${h} beats ${c}`;
-        humanScore++;
+        winner = 2;
     }
 
     console.log(result);
+    return winner;
 }
 
-let humanScore = 0;
-let computerScore = 0;
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+    
+    for (let i = 0; i < 5; i++) {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+        const winner = playRound(humanSelection, computerSelection);
 
+        if (winner === 1) computerScore++;
+        if (winner === 2) humanScore++;
+    }
 
+    console.log(humanScore, computerScore);
+}
 
-playRound(getHumanChoice(), getComputerChoice())
+playGame()
